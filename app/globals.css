@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@property --sky { syntax: "<color>"; inherits: true; initial-value: #bdd2f8; }
+@property --sky-2 { syntax: "<color>"; inherits: true; initial-value: #d8d0f6; }
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #f5f6fc; }
+
+/* Works on any element, so a journal card keeps the sky from its visit. */
+:root, [data-sky="morning"] {
+  --sky: #bdd2f8; --sky-2: #d8d0f6; --bg: #f5f6fc; --ink: #15193a; --soft: #565b7c;
+  --card: #ffffff; --line: rgb(21 25 58 / .1); --accent: #3f3bc4; --on-accent: #fff; --shade: 24 28 78;
+}
+[data-sky="afternoon"] {
+  --sky: #a6d3f1; --sky-2: #d5ecf9; --bg: #f3f8fb; --ink: #0d2433; --soft: #4c6373;
+  --card: #ffffff; --line: rgb(13 36 51 / .1); --accent: #0b5a9c; --on-accent: #fff; --shade: 8 42 66;
+}
+[data-sky="evening"] {
+  --sky: #f2b49f; --sky-2: #dcb6dd; --bg: #fbf5f4; --ink: #2e1535; --soft: #705a76;
+  --card: #ffffff; --line: rgb(46 21 53 / .1); --accent: #7a2a6c; --on-accent: #fff; --shade: 60 20 58;
+}
+[data-sky="night"] {
+  --sky: #252a5e; --sky-2: #3b3070; --bg: #0d1024; --ink: #f2effb; --soft: #aaa9c8;
+  --card: #191d3a; --line: rgb(242 239 251 / .12); --accent: #ffcf80; --on-accent: #231747; --shade: 9 11 30;
+}
+:root { transition: --sky 800ms, --sky-2 800ms, --bg 800ms; }
+
+@layer base {
+  * { -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.4;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, a { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+
+@layer components {
+  .phone { position: relative; height: 100dvh; overflow: hidden; background: var(--bg); isolation: isolate; }
+  .title { font-size: 32px; font-weight: 700; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+  .serif { font-family: ui-serif, "New York", Georgia, serif; }
+  .fill { position: absolute; inset: 0; }
+  .screen { position: absolute; inset: 0; display: flex; flex-direction: column; color: var(--ink);
+    background: linear-gradient(180deg, var(--sky) 0, var(--sky-2) 120px, var(--bg) 330px); }
+  .scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none;
+    padding: calc(20px + env(safe-area-inset-top)) 20px 24px; }
+  .foot { padding: 12px 20px calc(24px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 22px); }
+  .btn { display: flex; width: 100%; height: 54px; align-items: center; justify-content: center; gap: 8px; border-radius: 999px;
+    background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 600; transition: transform .15s, opacity .2s; }
+  .btn:active { transform: scale(.975); }
+  .btn.quiet { background: transparent; color: inherit; }
+  .btn.light { background: #fff; color: #17142b; }
+  .tabs.glass { background: rgb(var(--shade) / .72); }
+  .round { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; }
+  .glass { background: rgb(var(--shade) / .38); color: #fff; border: 1px solid rgb(255 255 255 / .2);
+    backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5); }
+  .plate { background: var(--card); border: 1px solid var(--line); border-radius: 22px; }
+  .pill { height: 46px; padding: 0 18px; border-radius: 999px; background: var(--card); border: 1px solid var(--line);
+    font-size: 16px; font-weight: 500; transition: background .2s, color .2s, transform .15s; }
+  .pill:active { transform: scale(.96); }
+  .pill[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+  .scrim { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgb(var(--shade) / .5) 0, transparent 24%, rgb(var(--shade) / .08) 34%, rgb(var(--shade) / .66) 58%, rgb(var(--shade) / .94) 90%); }
+
+  .bulb { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff3d6;
+    box-shadow: 0 0 6px 2px #ffd98a, 0 0 18px 7px rgb(255 190 92 / .5); animation: glow 3s ease-in-out infinite; }
+  @keyframes glow { 50% { opacity: .5; } }
+
+  @media (width > 500px) {
+    body { display: grid; min-height: 100dvh; place-items: center; background: linear-gradient(160deg, var(--sky), var(--sky-2)); }
+    .phone { width: 390px; height: min(844px, 100dvh - 32px); border-radius: 48px;
+      box-shadow: 0 0 0 9px #14141c, 0 30px 80px rgb(10 12 36 / .35); }
+    .scroll { padding-top: 40px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { :root { transition: none; } .bulb { animation: none; } }
